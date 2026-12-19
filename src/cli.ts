@@ -50,7 +50,7 @@ async function status(json: boolean): Promise<void> {
       return { error: why(err, rule) };
     }
   };
-  const headset = await read(findA50X(), 'no base station found (USB 046d:0b0b)', 'linux/70-libre-hub.rules', readHeadsetStatus);
+  const headset = await read(findA50X(), 'no base station found (USB 046d:0b0b / 046d:0b1c)', 'linux/70-libre-hub.rules', readHeadsetStatus);
   const mouse = await read(findReceiver(), 'no Lightspeed receiver found', 'linux/70-libre-hub.rules', () => readMouseStatus());
   const camera = await read(await findCamera().catch(() => undefined), 'no MX Brio found (USB 046d:0944)', 'access to /dev/video* (the "video" group)', () => readCameraStatus());
   if (json) {

@@ -157,4 +157,10 @@ describe('AudioSplit', () => {
     expect(status.reason).toMatch('0.5');
     await expect(split.setup()).rejects.toThrow('0.5');
   });
+
+  it('recognizes the non-X A50 (Gen 5) PipeWire card name', () => {
+    const parsed = parsePwDump(SPLIT.replaceAll('Logitech_A50_X', 'Logitech_A50'));
+    expect(parsed.card?.nodes.game).toBe('alsa_output.usb-Logitech_A50-00.pro-output-1');
+    expect(parsed.defaultSink).toBe('alsa_output.usb-Logitech_A50-00.pro-output-1');
+  });
 });

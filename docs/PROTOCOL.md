@@ -14,7 +14,7 @@ The base station relays everything to the headset over Lightspeed.
 
 | | |
 |---|---|
-| USB device | `046d:0b0b` "A50 X" (full speed, 12 Mb/s) |
+| USB device | `046d:0b0b` "A50 X" or `046d:0b1c` "A50" (Gen 5) (full speed, 12 Mb/s) |
 | HID interface | usage page `0xFF32`, usage `0x74` |
 | Report descriptor | `06 32 ff 09 74 a1 01 a1 03 85 02 75 08 15 00 26 ff 00 95 3f 09 75 81 02 75 08 15 00 26 ff 00 95 3f 09 76 91 02 c0 c0` |
 | Reports | report ID `0x02`; 63-byte input (usage 0x75) and 63-byte output (usage 0x76), i.e. 64 bytes on the wire |

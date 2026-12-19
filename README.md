@@ -1,6 +1,6 @@
 # LibreHub
 
-Control Logitech gear without G Hub: the **A50 X** headset, the **G502 X PLUS** mouse and the
+Control Logitech gear without G Hub: the **A50 X** / **A50 (Gen 5)** headset, the **G502 X PLUS** mouse and the
 **MX Brio** webcam, from one desktop app, **Libre Hub**, or one command, `librehub`. The AppImage
 has only the app; the command comes with a [build from source](#build-from-source-linux).
 The goal is Linux, where G Hub doesn't exist. Everything here also runs on macOS. The A50 X and
@@ -22,6 +22,9 @@ The protocols were reverse-engineered from G Hub and the devices themselves:
 - How G Hub works and how this was worked out: [docs/GHUB-INTERNALS.md](docs/GHUB-INTERNALS.md)
 
 ## A50 X: what it controls
+
+Also applies to the **A50 (Gen 5)** (`046d:0b1c`), which uses the same Centurion protocol and
+PipeWire audio split.
 
 | Setting | G Hub equivalent | Status |
 |---|---|---|
@@ -483,6 +486,8 @@ npm run test:hardware:camera   # 5 tests against an MX Brio (quit G Hub first; r
   end over CDP with real mouse and keyboard input: sliders, faders, mutes, noise gate,
   curated and custom EQ presets (save, apply, delete, undo). Every change was checked with a
   fresh read from the device, then restored. CI (Ubuntu) runs the unit/simulated tests.
+- **A50 (Gen 5) on Linux, firmware 1.3.24:** all 12 hardware tests pass, and a status read
+  afterwards matched the one before.
 - **G502 X PLUS on Linux (CachyOS, KDE Plasma), firmware 27.0.16:** all 15 hardware tests pass,
   three runs in a row, and the onboard memory matched its backup afterwards. Two tests were
   corrected by what the mouse did: in onboard mode it refuses a live report-rate change (the

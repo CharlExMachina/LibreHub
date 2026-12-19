@@ -6,8 +6,9 @@
 # The file must sort before systemd's 73-seat-late.rules, which turns the uaccess tag into an
 # ACL for the active user; a tag added later (e.g. in a 99- file) is silently ignored.
 
-# A50 X base station (vendor HID interface)
+# A50 X and A50 (Gen 5) base stations (vendor HID interface)
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0b0b", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0b1c", TAG+="uaccess"
 # G502 X PLUS: its Lightspeed receiver, and the mouse itself on its cable
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c095", TAG+="uaccess"
