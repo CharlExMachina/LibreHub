@@ -89,7 +89,7 @@ export class PeakReader {
 /** pw-record arguments for one meter. */
 export function recordArgs(key: MeterKey, node: string): string[] {
   const props = [
-    'application.name = "A50 X level meter"',
+    'application.name = "A50/A50 X level meter"',
     `node.name = "a50x-level-${key}"`,
     'media.name = "Level meter (nothing is recorded)"',
     // Never let WirePlumber remember this stream or move it to some other device.

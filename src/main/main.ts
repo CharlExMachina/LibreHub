@@ -415,8 +415,9 @@ function refreshTray(): void {
   const cam = camera.status.connected;
   tray.setToolTip(`${APP_NAME}: ${status}${m.connected ? `\nG502 X PLUS: ${mouseStatus.toLowerCase()}` : ''}${cam ? '\nMX Brio: connected' : ''}`);
   const visible = !!window?.isVisible();
+  const headsetName = s?.device.name || 'A50 X / A50';
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: `A50 X · ${status}`, enabled: false },
+    { label: `${headsetName} · ${status}`, enabled: false },
     ...(m.connected ? [{ label: `G502 X PLUS · ${mouseStatus}`, enabled: false }] : []),
     ...(cam ? [{ label: 'MX Brio · Connected', enabled: false }] : []),
     ...(prefs.keepSettings && lastCheck ? [{ label: checkLine(lastCheck), enabled: false }] : []),

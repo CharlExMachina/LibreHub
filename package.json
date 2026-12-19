@@ -4,7 +4,7 @@
   "desktopName": "com.charlexmachina.LibreHub.desktop",
   "version": "1.5.0",
   "private": true,
-  "description": "Libre Hub: manage Logitech gear without G Hub: the A50 X headset, the G502 X PLUS mouse and the MX Brio webcam (Linux first, works on macOS).",
+  "description": "Libre Hub: manage Logitech gear without G Hub: the A50 X / A50 headset, the G502 X PLUS mouse and the MX Brio webcam (Linux first, works on macOS).",
   "type": "module",
   "main": "dist/main/main.js",
   "bin": {
