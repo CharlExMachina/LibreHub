@@ -2,6 +2,8 @@ import HID from 'node-hid';
 
 export const LOGITECH_VENDOR_ID = 0x046d;
 export const A50X_BASE_STATION_PRODUCT_ID = 0x0b0b;
+export const A50_GEN5_BASE_STATION_PRODUCT_ID = 0x0b1c;
+export const A50X_PRODUCT_IDS = [A50X_BASE_STATION_PRODUCT_ID, A50_GEN5_BASE_STATION_PRODUCT_ID] as const;
 export const A50X_USAGE_PAGE = 0xff32;
 
 /** The minimal byte pipe the A50X client needs; tests substitute a simulated device. */
@@ -22,7 +24,9 @@ export interface FoundDevice {
  * page; if a platform does not, fall back to the only interface with the right VID/PID.
  */
 export function findA50X(devices: HID.Device[] = HID.devices()): FoundDevice | undefined {
-  const ours = devices.filter((d) => d.vendorId === LOGITECH_VENDOR_ID && d.productId === A50X_BASE_STATION_PRODUCT_ID && d.path);
+  const ours = devices.filter(
+    (d) => d.vendorId === LOGITECH_VENDOR_ID && (A50X_PRODUCT_IDS as readonly number[]).includes(d.productId) && d.path,
+  );
   const vendor = ours.find((d) => d.usagePage === A50X_USAGE_PAGE) ?? (ours.length === 1 ? ours[0] : undefined);
   return vendor ? { path: vendor.path!, product: vendor.product, usagePage: vendor.usagePage } : undefined;
 }
@@ -69,7 +73,7 @@ export function openA50X(path?: string): NodeHidTransport {
   const found = path ?? findA50X()?.path;
   if (!found) {
     throw new Error(
-      'A50 X base station not found (USB 046d:0b0b, usage page 0xFF32). Is it plugged in over USB? On Linux, allow access in the app or install linux/70-libre-hub.rules.',
+      'A50 X / A50 base station not found (USB 046d:0b0b or 046d:0b1c, usage page 0xFF32). Is it plugged in over USB? On Linux, allow access in the app or install linux/70-libre-hub.rules.',
     );
   }
   return new NodeHidTransport(found);

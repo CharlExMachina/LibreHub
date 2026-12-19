@@ -15,7 +15,7 @@ export const CONF_FILE = '51-logitech-a50x.conf';
 export const SCRIPT_FILE = 'logitech-a50x-chat.lua';
 /** The chat script's own memory of apps it has routed once. */
 export const STATE_FILE = 'logitech-a50x-chat';
-const CARD_PREFIX = 'alsa_card.usb-Logitech_A50_X';
+const CARD_PREFIXES = ['alsa_card.usb-Logitech_A50_X', 'alsa_card.usb-Logitech_A50-'];
 const PRO_PROFILE = 'pro-audio';
 
 export type Installed = 'none' | 'partial' | 'outdated' | 'current';
@@ -76,7 +76,10 @@ export function parsePwDump(json: string): { card: CardState | null; defaultSink
   const sinkValue = sinkEntry?.value as { name?: string } | string | undefined;
   const defaultSink = typeof sinkValue === 'string' ? (JSON.parse(sinkValue).name ?? null) : (sinkValue?.name ?? null);
 
-  const device = objects.find((o) => o.type.endsWith('Device') && String(o.info?.props?.['device.name'] ?? '').startsWith(CARD_PREFIX));
+  const device = objects.find((o) => {
+    const name = String(o.info?.props?.['device.name'] ?? '');
+    return o.type.endsWith('Device') && CARD_PREFIXES.some((p) => name.startsWith(p));
+  });
   if (!device) return { card: null, defaultSink };
   const params = device.info?.params ?? {};
   const nodes: AudioSplitStatus['nodes'] = {};

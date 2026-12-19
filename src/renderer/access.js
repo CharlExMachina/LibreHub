@@ -9,7 +9,7 @@ import { codeBlock, confirmDialog, el, toast } from './ui.js';
 const ic = (name, size) => el('span', { style: { display: 'contents' }, html: icon(name, size) });
 const api = window.a50x.access;
 /** Product ids in the rule → the device they let you use. */
-const DEVICES = { '0b0b': 'A50 X', c547: 'G502 X PLUS', c095: 'G502 X PLUS' };
+const DEVICES = { '0b0b': 'A50 X', '0b1c': 'A50', c547: 'G502 X PLUS', c095: 'G502 X PLUS' };
 const named = (ids) => [...new Set(ids.map((id) => DEVICES[id] ?? `device ${id}`))].join(' and ');
 
 let status = null;

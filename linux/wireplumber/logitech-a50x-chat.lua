@@ -5,7 +5,7 @@
 -- time it plays: after that, wherever you move it is respected (WirePlumber remembers the choice,
 -- and moving an app back to the default output is remembered as "follow the default").
 
-local VOICE_NODE = "alsa_output.usb-Logitech_A50_X*.pro-output-0"
+local VOICE_NODE = "alsa_output.usb-Logitech_A50*.pro-output-0"
 
 -- Matched case-insensitively against application.process.binary and application.name.
 local CHAT_APPS = {

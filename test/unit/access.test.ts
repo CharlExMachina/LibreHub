@@ -33,19 +33,19 @@ function setup(installed: Record<string, string> = {}, result: RunResult = { cod
 
 describe('device access (udev rule)', () => {
   it('reads which Logitech devices a rules file lets the user open', () => {
-    expect([...allowedProducts(SHIPPED)]).toEqual(['0b0b', 'c547', 'c095']);
+    expect([...allowedProducts(SHIPPED)]).toEqual(['0b0b', '0b1c', 'c547', 'c095']);
     expect([...allowedProducts('# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", TAG+="uaccess"')]).toEqual([]);
     expect([...allowedProducts('KERNEL=="hidraw*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", MODE="0666"')]).toEqual(['c547']);
     expect([...allowedProducts('SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", GROUP="plugdev"')]).toEqual([]);
   });
 
   it('tells nothing installed, the old per-device rule, a package rule and our own rule apart', async () => {
-    expect(await setup().access.status()).toMatchObject({ supported: true, rule: 'none', missing: ['0b0b', 'c547', 'c095'] });
+    expect(await setup().access.status()).toMatchObject({ supported: true, rule: 'none', missing: ['0b0b', '0b1c', 'c547', 'c095'] });
     // Someone who installed the A50 X rule before the mouse was supported:
-    expect(await setup({ '70-logitech-a50x.rules': A50X_ONLY }).access.status()).toMatchObject({ rule: 'partial', missing: ['c547', 'c095'] });
+    expect(await setup({ '70-logitech-a50x.rules': A50X_ONLY }).access.status()).toMatchObject({ rule: 'partial', missing: ['0b1c', 'c547', 'c095'] });
     expect(await setup({ 'lib/42-solaar.rules': SHIPPED.replaceAll('0b0b', '0000') + A50X_ONLY }).access.status()).toMatchObject({ rule: 'covered', missing: [] });
     expect(await setup({ [RULE_FILE]: SHIPPED }).access.status()).toMatchObject({ rule: 'current', missing: [] });
-    expect(await setup({ [RULE_FILE]: A50X_ONLY }).access.status()).toMatchObject({ rule: 'outdated', missing: ['c547', 'c095'] });
+    expect(await setup({ [RULE_FILE]: A50X_ONLY }).access.status()).toMatchObject({ rule: 'outdated', missing: ['0b1c', 'c547', 'c095'] });
   });
 
   it('installs through pkexec with a helper that holds the rule', async () => {

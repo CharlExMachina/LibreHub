@@ -6,7 +6,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { A50X } from '../../src/device/a50x.js';
 import { openA50X } from '../../src/device/transport.js';
-import { HEADPHONES, MIC, stepToDb } from '../../src/protocol/eq.js';
+import { DEFAULT_Q, HEADPHONES, MIC, stepToDb } from '../../src/protocol/eq.js';
 
 const enabled = process.env.A50X_HARDWARE === '1';
 let dev: A50X;
@@ -49,7 +49,7 @@ describe.skipIf(!enabled)('A50 X hardware', { timeout: 20000 }, () => {
 
   it('identifies the device', async () => {
     const info = await dev.getDeviceInfo();
-    expect(info.model).toBe('A50 X');
+    expect(['A50 X', 'A50']).toContain(info.model);
     expect(info.firmware.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect((await dev.getBattery()).percent).toBeGreaterThanOrEqual(0);
     console.log(`connected: ${info.model} "${info.name}" fw ${info.firmware.version}, ${dev.features.length} features`);
@@ -168,7 +168,9 @@ describe.skipIf(!enabled)('A50 X hardware', { timeout: 20000 }, () => {
       } finally {
         await dev.applyEqualizer(instance, before.bands);
       }
-      expect((await dev.getEqualizer(instance)).bands).toEqual(before.bands);
+      expect((await dev.getEqualizer(instance)).bands).toEqual(
+        before.bands.map((b) => ({ ...b, q: b.q === 0 ? DEFAULT_Q : b.q })),
+      );
     });
   }
 });
