@@ -82,7 +82,7 @@ export function accessScreen() {
       commands ? null : el('button', { class: 'text-link', type: 'button', onclick: () => void showCommands() }, 'Prefer the terminal? Show the commands.'));
 
     let title = 'One step before Libre Hub can use your devices';
-    let body = 'Linux lets an app open the A50 X base station and the mouse’s receiver only after you allow it. You do this once, and it asks for your password.';
+    let body = 'Linux lets an app open the A50 X / A50 base station and the mouse’s receiver only after you allow it. You do this once, and it asks for your password.';
     let actions = [allowBtn('Allow access'), moreBtn];
     if (busy === 'allow') body = 'Waiting for your password…';
     else if (shown?.outcome === 'cancelled') {
@@ -131,7 +131,7 @@ export function accessSetting() {
     const button = (label, op, primary, done) => el('button', { class: `btn sm${primary ? ' primary' : ' ghost'}`, type: 'button', disabled: !!busy,
       onclick: async () => {
         if (op === 'remove' && !(await confirmDialog({ title: 'Remove device access?',
-          body: 'Libre Hub won’t be able to open the A50 X or the G502 X PLUS anymore. It takes effect when you unplug them or restart, and asks for your password.',
+          body: 'Libre Hub won’t be able to open the A50 X / A50 or the G502 X PLUS anymore. It takes effect when you unplug them or restart, and asks for your password.',
           confirm: 'Remove', danger: true }))) return;
         await after(await elevate(op), done);
       } }, busy === op ? [el('span', { class: 'spinner sm' }), 'Waiting…'] : label);
@@ -139,7 +139,7 @@ export function accessSetting() {
     switch (status.rule) {
       case 'current':
       case 'covered':
-        desc.textContent = 'Lets you use the A50 X and G502 X PLUS without running Libre Hub as root.';
+        desc.textContent = 'Lets you use the A50 X / A50 and G502 X PLUS without running Libre Hub as root.';
         control.replaceChildren(pill('Allowed', 'on'), button('Remove', 'remove', false, 'Access removed. It ends when you unplug the devices or restart.'));
         break;
       case 'outdated':

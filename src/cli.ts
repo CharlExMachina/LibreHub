@@ -15,7 +15,7 @@ import { printStatus as printMouse, readMouseStatus, runCli as runMouseCli } fro
 import { findReceiver } from './mouse/transport.js';
 
 const USAGE = `usage: librehub <device> <command>
-  headset <command>     the A50 X headset (alias: a50x); "librehub headset help" lists its commands
+  headset <command>     the A50 X / A50 headset (alias: a50x); "librehub headset help" lists its commands
   mouse <command>       the G502 X PLUS mouse (alias: g502x); "librehub mouse help" lists its commands
   camera <command>      the MX Brio webcam (alias: mx-brio); "librehub camera help" lists its commands
   status [--json]       every device, whichever are connected
@@ -58,7 +58,7 @@ async function status(json: boolean): Promise<void> {
     return;
   }
   if ('snapshot' in headset && headset.snapshot) printHeadset(headset.snapshot);
-  else console.log(`A50 X: not connected (${headset.error})`);
+  else console.log(`A50 X / A50: not connected (${headset.error})`);
   console.log('');
   if ('snapshot' in mouse && mouse.snapshot) printMouse(mouse.snapshot);
   else console.log(`G502 X PLUS: not connected (${mouse.error})`);

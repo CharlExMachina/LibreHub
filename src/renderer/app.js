@@ -315,7 +315,7 @@ function renderDevices() {
   const online = !!snap;
   const shown = online ? snap : headsetReconnecting ? lastSnap : null;
   const headset = {
-    name: shown?.device.name || 'A50 X',
+    name: shown?.device.name || 'A50 X / A50',
     status: online ? 'Connected' : headsetReconnecting ? 'Reconnecting…' : OFFLINE_STATUS[offlineInfo?.reason] ?? 'Connecting…',
     dot: online ? 'on' : 'wait',
     battery: shown ? `${shown.battery}%` : null,
@@ -1002,7 +1002,7 @@ function microphonePage() {
     hint: EQ_HINT,
   });
   const level = el('div', { class: 'note' }, ic('info', 16),
-    el('span', {}, 'Recording level is your system’s input volume for the A50 X (PipeWire or PulseAudio settings). The headset has no separate mic gain.'));
+    el('span', {}, 'Recording level is your system’s input volume for the headset (PipeWire or PulseAudio settings). The headset has no separate mic gain.'));
   return {
     el: pageShell('Microphone', 'How others hear you.', el('div', { class: 'stack' }, gateCard, panel.el, level)),
     levels: (frame) => frame.mic && live.levels(frame.mic),
@@ -1261,7 +1261,7 @@ function offlineView(info) {
     case 'error':
       return box('Couldn’t connect', info.error ?? 'Something went wrong talking to the base station.', searching);
     default:
-      return box('Connect your A50 X',
+      return box('Connect your A50 X / A50',
         'Plug the base station into this computer with USB. Settings travel through the base station, so the headset’s Bluetooth link alone isn’t enough.',
         searching);
   }

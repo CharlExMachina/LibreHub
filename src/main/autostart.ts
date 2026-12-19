@@ -47,7 +47,7 @@ export function desktopEntry(launch: Launch, icon?: string): string {
     '[Desktop Entry]',
     'Type=Application',
     `Name=${APP_NAME}`,
-    'Comment=Settings for the Logitech A50 X headset',
+    'Comment=Settings for the Logitech A50 X / A50 headset',
     `Exec=${[launch.command, ...launch.args].map(execArg).join(' ')}`,
     ...(icon ? [`Icon=${icon}`] : []),
     'Terminal=false',
